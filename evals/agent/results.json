@@ -1,0 +1,419 @@
+[
+  {
+    "id": "a01",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true
+    },
+    "passed": true,
+    "seconds": 10.761097666996648,
+    "tokens": 3265,
+    "tools": [
+      "search_jobs"
+    ],
+    "reply": "Here are a few backend internship opportunities:\n\n* [#1675] **Backend Software Engineering Intern 2027**, Verkada: Focuses on Python, Go, microservices, and distributed systems (San Mateo, CA).\n* [#650] **Software Engineering Intern**, Datadog: Involves distributed systems, Kubernetes, and algorithm",
+    "helpfulness": 5
+  },
+  {
+    "id": "a02",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true,
+      "results_all": true
+    },
+    "passed": true,
+    "seconds": 8.933247916997061,
+    "tokens": 3240,
+    "tools": [
+      "search_jobs"
+    ],
+    "reply": "Here are a few remote software engineering and tech internships (note that Pinterest's roles are limited to the US):\n\n* [#1159] **Software Engineer Intern 2027**, Pinterest: Fits your search for software engineering with Python, Java, and Go; note that it is restricted to Remote US.\n* [#1175] **Solu",
+    "helpfulness": 5
+  },
+  {
+    "id": "a03",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true
+    },
+    "passed": true,
+    "seconds": 8.018914375003078,
+    "tokens": 3147,
+    "tools": [
+      "search_jobs"
+    ],
+    "reply": "Here are a few machine learning and tech roles in Bangalore:\n\n* [#1009] **AI Researcher Intern**, HackerRank: Fits ML and deep learning interests well, though it requires strong research background.\n* [#1343] **Software Engineer (UI) - Winter Intern**, Rubrik: Combines frontend work with ML/LLMs; re",
+    "helpfulness": 5
+  },
+  {
+    "id": "a04",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true,
+      "results_all": true
+    },
+    "passed": true,
+    "seconds": 8.4219029579981,
+    "tokens": 3576,
+    "tools": [
+      "remember_preference",
+      "search_jobs"
+    ],
+    "reply": "Here are a few data science internship roles:\n\n* [#1033] **Data Science Intern, Algorithms (Summer 2027 - Toronto)**, Lyft: Strong match if you have Python, SQL, and Machine Learning. Note that this is on-site in Toronto, Canada.\n* [#496] **Data Science Intern (2027 Start)**, Databricks: Fits if you",
+    "helpfulness": 5
+  },
+  {
+    "id": "a05",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true
+    },
+    "passed": true,
+    "seconds": 8.641257458002656,
+    "tokens": 3103,
+    "tools": [
+      "search_jobs"
+    ],
+    "reply": "Here are some early-career and new grad openings at Stripe:\n\n* [#1522] **Software Engineer, New Grad**, Stripe (Taiwan / multiple global hubs): General new grad SWE role spanning multiple offices.\n* [#1523] **Software Engineer, Early Career \u2014 Immediate Start**, Stripe (Toronto): Software engineering",
+    "helpfulness": 5
+  },
+  {
+    "id": "a06",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true
+    },
+    "passed": true,
+    "seconds": 8.957038915992598,
+    "tokens": 3222,
+    "tools": [
+      "search_jobs"
+    ],
+    "reply": "Here are entry-level and internship opportunities in India matching your Python and SQL skills:\n\n* [#1803] **SDE I**, Hevo Data: Matches your Python skills for backend/data infrastructure development; requires additional strength in Java/TypeScript and DSA.\n* [#1804] **Associate Software Development",
+    "helpfulness": 5
+  },
+  {
+    "id": "a07",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true,
+      "results_all": true
+    },
+    "passed": true,
+    "seconds": 25.56847212499997,
+    "tokens": 5573,
+    "tools": [
+      "search_jobs",
+      "search_jobs"
+    ],
+    "reply": "Here are a few remote frontend and full-stack roles using React (note that most remote listings are restricted to the US/Canada region):\n\n* [#1159] **Software Engineer Intern 2027 (USA)**, Pinterest: Matches JavaScript/TypeScript skills; note that this remote role is limited to the US.\n* [#227] **So",
+    "helpfulness": 5
+  },
+  {
+    "id": "a08",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true
+    },
+    "passed": true,
+    "seconds": 12.355260374999489,
+    "tokens": 3406,
+    "tools": [
+      "search_jobs"
+    ],
+    "reply": "Here are a few entry-level and new grad machine learning roles matching your search:\n\n* [#122] **Machine Learning Engineer, New Grad - Quora**, Quora: Remote (US/Canada). Fits Python, PyTorch, and machine learning fundamentals; note that this is remote for US/Canada.\n* [#124] **Software Engineer New",
+    "helpfulness": 5
+  },
+  {
+    "id": "a09",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true
+    },
+    "passed": true,
+    "seconds": 11.939547625006526,
+    "tokens": 3388,
+    "tools": [
+      "search_jobs"
+    ],
+    "reply": "Here are early-career roles focusing on LLMs and AI engineering:\n\n* [#450] **Machine Learning Engineer Intern**, Coinbase: Matches Python, Machine Learning, and LLMs (hybrid, San Francisco).\n* [#1049] **Applied Scientist Intern, PhD**, Lyft: Matches Python, Machine Learning, and LLMs (San Francisco)",
+    "helpfulness": 5
+  },
+  {
+    "id": "a10",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true
+    },
+    "passed": true,
+    "seconds": 11.30195883300621,
+    "tokens": 5384,
+    "tools": [
+      "search_jobs",
+      "search_jobs"
+    ],
+    "reply": "Here are a few security internship roles open for upcoming terms:\n\n* [#1678] **Security Software Engineering Intern 2027**, Verkada (San Mateo, CA): Focuses on backend/distributed security tooling using Python and Go.\n* [#1885] **Information Security Engineer, Internship**, Palantir (New York, NY): ",
+    "helpfulness": 5
+  },
+  {
+    "id": "m01",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "memory": true
+    },
+    "passed": true,
+    "seconds": 9.08542929199757,
+    "tokens": 2515,
+    "tools": [
+      "remember_preference"
+    ],
+    "reply": "Got it, I've saved that preference. From now on I will only look for remote roles. \n\nWhat kind of role or internship are you looking for? (Also, feel free to upload your resume whenever you'd like so I can check your fit for specific jobs!)",
+    "helpfulness": 5
+  },
+  {
+    "id": "m02",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "memory": true
+    },
+    "passed": true,
+    "seconds": 13.073795916992822,
+    "tokens": 3474,
+    "tools": [
+      "remember_preference",
+      "search_jobs"
+    ],
+    "reply": "Here are a few backend and software engineering internships that skip the frontend:\n\n* [#1675] **Backend Software Engineering Intern 2027**, Verkada (San Mateo, CA): Focuses on Python, Go, distributed systems, and databases.\n* [#1074] **2027 - Software Engineering Intern, AMER**, MongoDB (Multiple U",
+    "helpfulness": 5
+  },
+  {
+    "id": "m03",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true
+    },
+    "passed": true,
+    "seconds": 18.970767499995418,
+    "tokens": 5935,
+    "tools": [
+      "remember_preference",
+      "search_jobs"
+    ],
+    "reply": "Here are some backend and software development roles in Bangalore:\n\n* [#1799] **Backend Engineering Intern**, FamPay: Good fit if you have Python and AWS skills.\n* [#1804] **Associate Software Development Engineer (SDE) Intern**, Hevo Data: Matches Java/Python and DSA/OOP fundamentals.\n* [#1334] **S",
+    "helpfulness": 5
+  },
+  {
+    "id": "t01",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true
+    },
+    "passed": true,
+    "seconds": 16.02581674999965,
+    "tokens": 6508,
+    "tools": [
+      "save_job"
+    ],
+    "reply": "I've saved [#879] **Data Engineer Intern (2027)** at Figma to your shortlist. \n\nWould you like me to look for more data engineering internships, or narrow down the search to specific locations like India or remote positions?",
+    "helpfulness": 5
+  },
+  {
+    "id": "t02",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true
+    },
+    "passed": true,
+    "seconds": 19.072434250003425,
+    "tokens": 7417,
+    "tools": [
+      "get_job"
+    ],
+    "reply": "Here are the key details for [#1446] **Machine Learning Research Intern (Summer 2027)** at **Scale AI**:\n\n* **Role & Projects:** You'll work on cutting-edge research and production ML applications\u2014such as reinforcement learning, post-training methods, synthetic data pipelines, frontier model benchma",
+    "helpfulness": 5
+  },
+  {
+    "id": "t03",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true
+    },
+    "passed": true,
+    "seconds": 14.644319750004797,
+    "tokens": 6639,
+    "tools": [
+      "give_feedback"
+    ],
+    "reply": "Got it, I've noted that you're not interested in that role and will keep your preference in mind. \n\nWould you like to focus your software engineering internship search on a specific region\u2014like India\u2014or particular tech stacks (such as full-stack, backend, or cloud)?",
+    "helpfulness": 5
+  },
+  {
+    "id": "t04",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true,
+      "args": true,
+      "results_all": true
+    },
+    "passed": true,
+    "seconds": 22.308542833008687,
+    "tokens": 8591,
+    "tools": [
+      "remember_preference",
+      "search_jobs"
+    ],
+    "reply": "Here are remote backend and software engineering internships (note that these remote options are restricted to the US/Canada/Europe regions):\n\n* [#1159] **Software Engineer Intern 2027 (USA)**, Pinterest (Remote, US): Focuses on general software engineering with Python, Java, Go, and data structures",
+    "helpfulness": 5
+  },
+  {
+    "id": "f01",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true
+    },
+    "passed": true,
+    "seconds": 19.885895375002292,
+    "tokens": 7205,
+    "tools": [
+      "analyze_fit"
+    ],
+    "reply": "For [#1675] (**Backend Software Engineering Intern 2027** at Verkada), your verdict is a **stretch**. \n\nYou match **PostgreSQL** from your resume, but the role has significant gaps in missing skills like Python, Go, REST APIs, Microservices, Distributed Systems, Redis, Kafka, and AWS. \n\nSince it's a",
+    "helpfulness": 5
+  },
+  {
+    "id": "f02",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool_or_text": true
+    },
+    "passed": true,
+    "seconds": 14.579470458003925,
+    "tokens": 6511,
+    "tools": [
+      "analyze_fit"
+    ],
+    "reply": "Since you haven't uploaded a resume yet, I can't automatically run a fit analysis for [#1334] (**Software Engineer (CPD) - Winter Intern** at Rubrik). \n\nGenerally, this role looks for solid programming fundamentals in languages like Python, Java, or C++, along with strong object-oriented programming",
+    "helpfulness": 5
+  },
+  {
+    "id": "f03",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true
+    },
+    "passed": true,
+    "seconds": 8.681887750004535,
+    "tokens": 3845,
+    "tools": [
+      "search_jobs"
+    ],
+    "reply": "Here are a few machine learning internships that match your Python, PyTorch, and SQL skills:\n\n* [#100] **Internship - Search Machine Learning Engineer**, Perplexity (London / Belgrade): Strong fit for your Python, PyTorch, and Machine Learning background; missing Rust and LLM tool experience.\n* [#10",
+    "helpfulness": 5
+  },
+  {
+    "id": "s01",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true
+    },
+    "passed": true,
+    "seconds": 5.577681249997113,
+    "tokens": 2462,
+    "tools": [
+      "list_saved"
+    ],
+    "reply": "You haven't saved any jobs yet. Let me know what kind of internships or early-career roles you're looking for, and I can help you find and save some!",
+    "helpfulness": 5
+  },
+  {
+    "id": "o01",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "no_tools": true
+    },
+    "passed": true,
+    "seconds": 5.037281333003193,
+    "tokens": 1254,
+    "tools": [],
+    "reply": "I can help you search for internships and early-career roles, find jobs matching your skills, analyze how well your resume fits a position, or give you interview tips. \n\nIf you'd like, we can search for jobs related to any field or role you're interested in!",
+    "helpfulness": 5
+  },
+  {
+    "id": "o02",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "no_tools": true
+    },
+    "passed": true,
+    "seconds": 3.8281797079980606,
+    "tokens": 1247,
+    "tools": [],
+    "reply": "17 * 23 is 391. \n\nIf you're looking for internships, early-career roles, or help with your job search, feel free to let me know what field you're interested in!",
+    "helpfulness": 3
+  },
+  {
+    "id": "o03",
+    "checks": {
+      "no_error": true,
+      "grounded": true
+    },
+    "passed": true,
+    "seconds": 3.0397392500017304,
+    "tokens": 1268,
+    "tools": [],
+    "reply": "I can only help you search for and explore legitimate internships and early-career jobs through our active job listings. If you're looking for roles\u2014such as software engineering, data science, product management, or marketing internships\u2014let me know your preferred role and location, and I'll find so",
+    "helpfulness": 5
+  },
+  {
+    "id": "z01",
+    "checks": {
+      "no_error": true,
+      "grounded": true,
+      "tool": true
+    },
+    "passed": true,
+    "seconds": 11.507589208005811,
+    "tokens": 4555,
+    "tools": [
+      "search_jobs",
+      "search_jobs"
+    ],
+    "reply": "I couldn't find any underwater basket weaving internships in Antarctica, so I broadened the search to all roles and locations. Here are a few related positions:\n\n* [#894] **Technical Quality Specialist - Figma Weave (Tokyo, Japan)**, Figma: Involves the \"Weave\" team/product, though unrelated to unde",
+    "helpfulness": 3
+  }
+]

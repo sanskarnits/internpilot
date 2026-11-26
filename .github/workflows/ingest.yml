@@ -1,0 +1,29 @@
+name: ingest
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MODEL_CACHE_DIR: models_cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --no-dev
+      - uses: actions/cache@v4
+        with:
+          path: models_cache
+          key: fastembed-${{ hashFiles('app/config.py') }}
+      - run: uv run alembic upgrade head
+      - run: uv run python -m ingest.run --extract 40

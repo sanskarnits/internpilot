@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InternPilot · find internships by chatting</title>
+  <meta name="description" content="Chat to find internships and early-career roles from a live index of company job boards, matched to your resume.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <span>InternPilot</span>
+    </div>
+    <div class="stats" id="stats">Loading index…</div>
+    <button class="ghost only-mobile" id="togglePanel" aria-controls="panel">Profile</button>
+  </header>
+
+  <div class="layout">
+    <aside class="panel" id="panel">
+      <section class="card">
+        <h2>Your resume</h2>
+        <p class="muted" id="resumeStatus">Upload a PDF to get matches ranked for you.</p>
+        <label class="button secondary" for="resumeInput">Upload PDF</label>
+        <input type="file" id="resumeInput" accept="application/pdf" hidden>
+        <div class="chips" id="skills"></div>
+      </section>
+
+      <section class="card">
+        <h2>Remembered</h2>
+        <p class="muted small">Preferences the assistant keeps across chats.</p>
+        <div class="chips" id="memories"></div>
+      </section>
+
+      <section class="card">
+        <h2>Saved jobs</h2>
+        <ul class="saved" id="saved"></ul>
+      </section>
+
+      <section class="card subtle">
+        <button class="link danger" id="deleteMe">Delete my data</button>
+        <button class="link" id="newChat">Start a new chat</button>
+      </section>
+    </aside>
+
+    <main class="chat">
+      <div class="banner" id="llmBanner" hidden>
+        The assistant isn't configured yet (missing GEMINI_API_KEY). Search still works at <code>/api/search</code>.
+      </div>
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="empty" id="empty">
+          <h1>Find your next internship by chatting.</h1>
+          <p class="muted">Live openings from real company job boards, refreshed every few hours and matched to your resume.</p>
+          <div class="suggestions">
+            <button class="suggestion">Backend internships, remote or in India. I know Java, Spring Boot and SQL</button>
+            <button class="suggestion">Machine learning / LLM internships for summer 2027</button>
+            <button class="suggestion">New-grad software roles in Bangalore</button>
+            <button class="suggestion">Am I a fit for a data engineering internship?</button>
+          </div>
+        </div>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" maxlength="2000" placeholder="Ask for roles, e.g. 'remote backend internships using Python'" required></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.venv
+.git
+.github
+.env
+models_cache
+__pycache__
+.pytest_cache
+tests
+evals
+scripts
+*.md
+!README.md

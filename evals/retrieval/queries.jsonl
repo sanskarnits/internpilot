@@ -1,0 +1,40 @@
+{"qid": "q01", "query": "backend engineering internship java spring boot", "filters": {"level": "internship"}}
+{"qid": "q02", "query": "software engineering intern python backend APIs", "filters": {"level": "internship"}}
+{"qid": "q03", "query": "machine learning internship pytorch", "filters": {"level": "internship"}}
+{"qid": "q04", "query": "LLM / generative AI internship", "filters": {"level": "early_career"}}
+{"qid": "q05", "query": "data science intern statistics python", "filters": {"level": "internship"}}
+{"qid": "q06", "query": "data engineering internship sql spark pipelines", "filters": {"level": "early_career"}}
+{"qid": "q07", "query": "frontend developer internship react typescript", "filters": {"level": "internship"}}
+{"qid": "q08", "query": "full stack intern react node", "filters": {"level": "internship"}}
+{"qid": "q09", "query": "mobile app development internship iOS android", "filters": {"level": "internship"}}
+{"qid": "q10", "query": "product management internship", "filters": {"level": "internship"}}
+{"qid": "q11", "query": "product design intern figma UX", "filters": {"level": "internship"}}
+{"qid": "q12", "query": "security engineering internship", "filters": {"level": "early_career"}}
+{"qid": "q13", "query": "infrastructure / devops / SRE internship kubernetes", "filters": {"level": "early_career"}}
+{"qid": "q14", "query": "new grad software engineer", "filters": {"level": "early_career"}}
+{"qid": "q15", "query": "entry level data analyst sql dashboards", "filters": {"level": "early_career"}}
+{"qid": "q16", "query": "research intern machine learning PhD", "filters": {"level": "internship"}}
+{"qid": "q17", "query": "quantitative / trading internship", "filters": {"level": "internship"}}
+{"qid": "q18", "query": "marketing internship social media", "filters": {"level": "internship"}}
+{"qid": "q19", "query": "sales or business development intern", "filters": {"level": "internship"}}
+{"qid": "q20", "query": "finance and accounting internship", "filters": {"level": "internship"}}
+{"qid": "q21", "query": "software engineer jobs in India for freshers", "filters": {"level": "early_career", "location": "India"}}
+{"qid": "q22", "query": "backend engineer bangalore", "filters": {"level": "not_senior", "location": "Bangalore"}}
+{"qid": "q23", "query": "remote software engineering internship", "filters": {"level": "internship", "remote_only": true}}
+{"qid": "q24", "query": "remote data roles for new grads", "filters": {"level": "early_career", "remote_only": true}}
+{"qid": "q25", "query": "internship working on compilers or programming languages", "filters": {"level": "any"}}
+{"qid": "q26", "query": "distributed systems engineer kafka", "filters": {"level": "not_senior"}}
+{"qid": "q27", "query": "rust systems programming role", "filters": {"level": "any"}}
+{"qid": "q28", "query": "golang backend engineer", "filters": {"level": "not_senior"}}
+{"qid": "q29", "query": "recommendation systems and search ranking engineer", "filters": {"level": "any"}}
+{"qid": "q30", "query": "applied AI engineer building agents with LLMs", "filters": {"level": "not_senior"}}
+{"qid": "q31", "query": "embedded / firmware engineering intern", "filters": {"level": "any"}}
+{"qid": "q32", "query": "developer advocate / developer relations", "filters": {"level": "any"}}
+{"qid": "q33", "query": "technical support engineer early career", "filters": {"level": "not_senior"}}
+{"qid": "q34", "query": "hardware engineering internship", "filters": {"level": "any"}}
+{"qid": "q35", "query": "summer 2027 internship", "filters": {"level": "internship"}}
+{"qid": "q36", "query": "fintech payments engineering", "filters": {"level": "not_senior"}}
+{"qid": "q37", "query": "computer vision engineer", "filters": {"level": "any"}}
+{"qid": "q38", "query": "solutions engineer / sales engineer", "filters": {"level": "not_senior"}}
+{"qid": "q39", "query": "database internals storage engine engineer", "filters": {"level": "any"}}
+{"qid": "q40", "query": "people operations / recruiting internship", "filters": {"level": "internship"}}

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+models_cache/
+evals/**/pool*.jsonl
+*.egg-info/
+.DS_Store

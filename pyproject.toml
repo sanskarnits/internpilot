@@ -1,0 +1,30 @@
+[project]
+name = "internpilot"
+version = "0.1.0"
+description = "Conversational internship-matching agent: hybrid semantic search, reranking, personalisation and evals over a live jobs index."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.13",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "httpx>=0.27",
+    "fastembed>=0.4",
+    "google-genai>=1.0",
+    "pypdf>=4.2",
+    "python-multipart>=0.0.9",
+    "pyyaml>=6.0",
+    "beautifulsoup4>=4.12",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

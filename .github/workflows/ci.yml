@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: internpilot
+          POSTGRES_PASSWORD: internpilot
+          POSTGRES_DB: internpilot
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U internpilot"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      MODEL_CACHE_DIR: models_cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - uses: actions/cache@v4
+        with:
+          path: models_cache
+          key: fastembed-${{ hashFiles('app/config.py') }}
+      - name: Unit + integration tests
+        run: uv run pytest
+      - name: Retrieval eval with quality gate (no LLM calls)
+        if: hashFiles('evals/retrieval/qrels.jsonl') != ''
+        run: uv run python -m evals.retrieval.run_retrieval --gate
