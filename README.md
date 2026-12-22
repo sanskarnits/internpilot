@@ -5,7 +5,7 @@ real job postings, ranks them for *you* (your resume and your 👍/👎), explai
 and remembers your preferences across chats.
 
 <!-- live-link -->
-**Live demo:** _coming soon_ · **Eval report:** [evals/report.md](evals/report.md)
+**Live demo:** [internpilot-mzyl.onrender.com](https://internpilot-mzyl.onrender.com/) · **Eval report:** [evals/report.md](evals/report.md)
 
 | | |
 |---|---|
@@ -183,8 +183,9 @@ uv run python -m evals.agent.run_agent --judge     # agent checks -> evals/repor
 ## Deploy (free)
 * **Database:** [Neon](https://neon.tech) Postgres (pgvector is built in). Load it once with
   `scripts/push_db.sh`, then the GitHub Actions cron keeps it fresh.
-* **App:** [Hugging Face Spaces](https://huggingface.co/spaces) with the Docker SDK. Uses the `Dockerfile` and port 7860, with the
-  ONNX models baked into the image. Secrets: `DATABASE_URL` and `GEMINI_API_KEY`.
+* **App:** [Render](https://render.com) free web service via [`render.yaml`](render.yaml) and the [`Dockerfile`](Dockerfile)
+  (with `RERANK_ENABLED=false` to stay under the 512 MB free-tier RAM limit; the cross-encoder reranker stays enabled
+  locally and on any host with >= 1 GB RAM). Secrets: `DATABASE_URL` and `GEMINI_API_KEY`.
 * **Ingest cron:** `.github/workflows/ingest.yml`. Repository secrets: `DATABASE_URL` and `GEMINI_API_KEY`.
 
 ## Limitations and next steps
