@@ -41,3 +41,20 @@ def test_personalised_search_reports_matched_skills(engine, seeded):
                       user=UserContext(vector=None, skills=["Python", "PyTorch"]))
     ml = next(r for r in rows if r["id"] == seeded["job_ids"]["g1"])
     assert "Python" in ml["matched_skills"] and "PyTorch" in ml["matched_skills"]
+
+
+def test_rerank_disabled_skips_cross_encoder(engine, seeded, monkeypatch):
+    from app.config import get_settings
+    from app.search import embed
+
+    monkeypatch.setenv("RERANK_ENABLED", "false")
+    get_settings.cache_clear()
+    monkeypatch.setattr(embed, "rerank", lambda *a, **kw: pytest.fail("rerank should be skipped"))
+    try:
+        with engine.begin() as conn:
+            rows = retrieve(conn, "backend internship java spring boot", Filters(), strategy="hybrid_rerank", n=5)
+        assert rows and rows[0]["id"] == seeded["job_ids"]["a1"]
+        assert "rerank_score" not in rows[0]
+    finally:
+        monkeypatch.delenv("RERANK_ENABLED", raising=False)
+        get_settings.cache_clear()

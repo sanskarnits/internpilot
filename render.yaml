@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: internpilot
+    runtime: docker
+    plan: free
+    region: ohio
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RERANK_ENABLED
+        value: "false"

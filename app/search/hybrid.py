@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import Connection, text
 
+from app.config import get_settings
 from app.db.session import vec_literal
 from app.search import embed
 from app.search.personalise import UserContext, personalise
@@ -133,6 +134,8 @@ def retrieve(
     so it can pull in documents fusion ranked just below the cut."""
     if strategy not in STRATEGIES:
         raise ValueError(f"unknown strategy {strategy!r}")
+    if strategy == "hybrid_rerank" and not get_settings().rerank_enabled:
+        strategy = "hybrid"
     filters = filters or Filters()
     fetch = max(n, rerank_pool) if strategy == "hybrid_rerank" else n
     params: dict = {"qtext": query, "k": k, "n": fetch, "rrf_k": RRF_K}
