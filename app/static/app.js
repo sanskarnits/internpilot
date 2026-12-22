@@ -35,8 +35,10 @@ async function api(path, opts = {}) {
 }
 
 async function ensureSession() {
-  if (!state.userId) {
-    const r = await fetch("/api/session", { method: "POST" }).then((r) => r.json());
+  if (!/^[0-9a-f-]{36}$/i.test(state.userId || "")) {
+    const res = await fetch("/api/session", { method: "POST" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const r = await res.json();
     state.userId = r.user_id;
     localStorage.setItem("ip_user_id", state.userId);
   }
@@ -134,19 +136,39 @@ async function send(text) {
   let firstTool = true;
 
   try {
-    const res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-User-Id": state.userId },
-      body: JSON.stringify({ message: text, conversation_id: state.conversationId }),
-    });
-    if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
+    await ensureSession();
+    let res;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-User-Id": state.userId },
+          body: JSON.stringify({ message: text, conversation_id: state.conversationId }),
+        });
+        if (res.ok && res.body) break;
+        if (attempt === 0 && (res.status === 502 || res.status === 503 || res.status === 504)) {
+          status.querySelector(".dot").textContent = "Waking up server…";
+          await fetch("/healthz").catch(() => {});
+          continue;
+        }
+        throw new Error(`HTTP ${res.status}`);
+      } catch (err) {
+        if (attempt === 0 && err instanceof TypeError) {
+          status.querySelector(".dot").textContent = "Reconnecting…";
+          await fetch("/healthz").catch(() => {});
+          continue;
+        }
+        throw err;
+      }
+    }
+    if (!res || !res.ok || !res.body) throw new Error(`HTTP ${res ? res.status : "network"}`);
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
-    let buf = "";
+    let buf = "", gotMessage = false;
     while (true) {
       const { value, done } = await reader.read();
       if (done) break;
-      buf += decoder.decode(value, { stream: true });
+      buf += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
       let idx;
       while ((idx = buf.indexOf("\n\n")) >= 0) {
         const chunk = buf.slice(0, idx); buf = buf.slice(idx + 2);
@@ -163,6 +185,7 @@ async function send(text) {
           status.appendChild(line);
           scrollDown();
         } else if (ev.type === "message") {
+          gotMessage = true;
           if (firstTool) status.remove();
           const t = shell.querySelector(".text");
           t.hidden = false;
@@ -175,11 +198,12 @@ async function send(text) {
         }
       }
     }
+    if (!gotMessage) throw new Error("connection closed early");
   } catch (e) {
     status.remove();
     const t = shell.querySelector(".text");
     t.hidden = false;
-    t.textContent = "Couldn't reach the server. Please try again.";
+    t.textContent = `Couldn't reach the server (${e.message || "network error"}). Please try again.`;
     shell.classList.add("error");
   } finally {
     state.busy = false;

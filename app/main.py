@@ -107,20 +107,22 @@ class ChatIn(BaseModel):
 @app.post("/api/chat")
 def chat(body: ChatIn, user_id: uuid.UUID = Depends(user_id_header)):
     engine = get_engine()
-    with engine.begin() as conn:
-        queries.ensure_user(conn, user_id)
-    limited = check_rate_limit(engine, user_id)
-    try:
-        llm = get_llm()
-    except LLMError as e:
-        limited = str(e)
 
     def events():
-        if limited:
-            yield f"data: {json.dumps({'type': 'message', 'text': limited, 'jobs': [], 'error': True})}\n\n"
-            yield f"data: {json.dumps({'type': 'done'})}\n\n"
-            return
+        # Flush an SSE comment immediately so proxies/mobile browsers don't time out waiting for headers.
+        yield ": connected\n\n"
         try:
+            with engine.begin() as conn:
+                queries.ensure_user(conn, user_id)
+            limited = check_rate_limit(engine, user_id)
+            try:
+                llm = get_llm()
+            except LLMError as e:
+                limited = str(e)
+            if limited:
+                yield f"data: {json.dumps({'type': 'message', 'text': limited, 'jobs': [], 'error': True})}\n\n"
+                yield f"data: {json.dumps({'type': 'done'})}\n\n"
+                return
             for ev in run_turn(llm, engine, user_id, body.conversation_id, body.message):
                 yield f"data: {json.dumps(ev, default=json_default)}\n\n"
         except Exception:
@@ -129,7 +131,11 @@ def chat(body: ChatIn, user_id: uuid.UUID = Depends(user_id_header)):
             yield f"data: {json.dumps(err)}\n\n"
             yield f"data: {json.dumps({'type': 'done'})}\n\n"
 
-    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 class JobAction(BaseModel):
